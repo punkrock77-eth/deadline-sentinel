@@ -101,7 +101,7 @@ def main() -> int:
             ),
             tools=[urgency_report, mark_done],
             forced_tools=["urgency_report"],
-            session_id="deadline-sentinel",
+            session_id=os.environ.get("SENTINEL_SESSION","deadline-sentinel"),
         ) as agent:
             result = agent.run(args.prompt, approval_callback=approval_callback)
     except ProviderError as exc:
@@ -114,10 +114,13 @@ def main() -> int:
             instructions="Call urgency_report first, brief from its numbers.",
             tools=[urgency_report, mark_done],
             forced_tools=["urgency_report"],
-            session_id="deadline-sentinel",
+            session_id=os.environ.get("SENTINEL_SESSION","deadline-sentinel"),
         ) as agent:
             result = agent.run(args.prompt)
 
+    print("--- urgency_report (tool output) ---")
+    print(urgency_report(now_iso))
+    print("--- agent brief ---")
     print(result.text)
     print(f"session={result.session_id}")
     return 0
