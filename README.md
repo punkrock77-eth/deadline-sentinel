@@ -8,6 +8,11 @@ keeps a durable session so tomorrow's brief knows what you asked today.
 
 Built for Cortensor Hackathon #5 with `openminion==0.1.27`.
 
+**Demo:** [docs/demo/deadline-sentinel-demo.mp4](docs/demo/deadline-sentinel-demo.mp4)
+· **Submission:** [DoraHacks BUIDL 55463](https://dorahacks.io/build/55463)
+· **Status:** submitted, awaiting judging (checked 25 Dec 2026; see
+[STATUS.md](STATUS.md) for open upstream PRs and honest limits).
+
 ## Run
 
 ```bash
@@ -24,8 +29,11 @@ OPENMINION_HOME=$PWD .venv/bin/python src/deadline_sentinel.py --approve \
 
 Deadlines live in `data/deadlines.json` (`name`, `due` ISO-8601 with
 timezone, `kind`, `done`). Edit freely; the agent re-reads it every run.
-The bundled entries are the December 2026 examples used for the demo —
-replace them with your own deadlines.
+The bundled entries are the builder's real December 2026 deadlines,
+refreshed 25 Dec 2026: past entries are marked done (the Terminal 3
+entry closed unsubmitted — see that repo's README), and the remaining
+entries are upcoming at refresh time. Replace them with your own
+deadlines before relying on the brief.
 
 ## How it uses OpenMinion
 
@@ -40,7 +48,7 @@ replace them with your own deadlines.
   preset from `openminion setup --list-providers`.
 
 See `docs/SDK_WORKFLOW.md`, `docs/BUILDING_BLOCKS_TESTED.md`, and
-`docs/WHAT_WE_LEARNED.md`. Demo video: `docs/demo/deadline-sentinel-demo.mp4`.
+`docs/WHAT_WE_LEARNED.md`.
 
 ## Submission and upstream follow-through
 
@@ -57,4 +65,4 @@ See `docs/SDK_WORKFLOW.md`, `docs/BUILDING_BLOCKS_TESTED.md`, and
   private vulnerability reporting; public tracking (sanitized summary
   only) at https://github.com/openminion/openminion/issues/1308
 
-MIT license.
+MIT license — see [LICENSE](LICENSE).

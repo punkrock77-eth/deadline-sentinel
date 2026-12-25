@@ -25,5 +25,7 @@
 
 ## Known Issues
 - Small local models (0.5B) sometimes answer tersely; 1.5B+ recommended.
-- Bundled `data/deadlines.json` entries are December 2026 demo
-  examples; replace them before use.
+- Bundled `data/deadlines.json` entries are the builder's real
+  December 2026 deadlines, refreshed 25 Dec 2026 (past entries marked
+  done, including Terminal 3 which closed unsubmitted); replace them
+  with your own before use — they go stale fast by design.
