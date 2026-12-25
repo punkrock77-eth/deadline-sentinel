@@ -26,7 +26,10 @@ Environment: Ubuntu 24.04, Python 3.12, openminion 0.1.27, local Ollama model.
 2. **`FileTodoStore` LRU order not persisted** (session todo module):
    after reopen, the most-recently-used session is evicted instead of the
    least-recently-used. Issue: https://github.com/openminion/openminion/issues/1299
-   Fix PR: https://github.com/openminion/openminion/pull/1300 (33 tests pass). (Not used by this app directly; found while auditing
+   Fix PR: https://github.com/openminion/openminion/pull/1300
+   (36 todo-store tests pass; the maintainer checkpoint on 21 Dec 2026
+   independently verified the revised controls, all 36 passing).
+   (Not used by this app directly; found while auditing
    session persistence for the sentinel's continuity story.)
 
 3. **Retention hold cannot be re-added after release** (session retention):
@@ -34,3 +37,15 @@ Environment: Ubuntu 24.04, Python 3.12, openminion 0.1.27, local Ollama model.
    released hold cannot be re-added. Issue:
    https://github.com/openminion/openminion/issues/1301
    Fix PR: https://github.com/openminion/openminion/pull/1302
+
+## Upstream status (checked 25 Dec 2026)
+
+- Issues #1299 and #1301 and fix PRs #1300 and #1302 are open and not
+  merged. Both PRs currently report a dirty mergeable state against the
+  advanced `dev` branch; they are left as-is pending the maintainer's
+  session/core decision (#1300) and retention-lifecycle decision (#1302),
+  coordinated in https://github.com/openminion/openminion/issues/1306
+- A separate private security report was filed through the repository's
+  private vulnerability reporting. Details stay in that private channel;
+  public tracking is https://github.com/openminion/openminion/issues/1308
+  with a sanitized summary only.

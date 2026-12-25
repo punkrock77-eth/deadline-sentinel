@@ -24,6 +24,8 @@ OPENMINION_HOME=$PWD .venv/bin/python src/deadline_sentinel.py --approve \
 
 Deadlines live in `data/deadlines.json` (`name`, `due` ISO-8601 with
 timezone, `kind`, `done`). Edit freely; the agent re-reads it every run.
+The bundled entries are the December 2026 examples used for the demo —
+replace them with your own deadlines.
 
 ## How it uses OpenMinion
 
@@ -39,5 +41,20 @@ timezone, `kind`, `done`). Edit freely; the agent re-reads it every run.
 
 See `docs/SDK_WORKFLOW.md`, `docs/BUILDING_BLOCKS_TESTED.md`, and
 `docs/WHAT_WE_LEARNED.md`. Demo video: `docs/demo/deadline-sentinel-demo.mp4`.
+
+## Submission and upstream follow-through
+
+- DoraHacks BUIDL: https://dorahacks.io/build/55463
+- Cortensor community-projects PR (open):
+  https://github.com/cortensor/community-projects/pull/286
+- OpenMinion bug reports and fix PRs (open, not merged as of 25 Dec 2026):
+  issues https://github.com/openminion/openminion/issues/1299 and
+  https://github.com/openminion/openminion/issues/1301, fix PRs
+  https://github.com/openminion/openminion/pull/1300 and
+  https://github.com/openminion/openminion/pull/1302, coordinated in
+  https://github.com/openminion/openminion/issues/1306
+- Private security report: filed through the OpenMinion repository's
+  private vulnerability reporting; public tracking (sanitized summary
+  only) at https://github.com/openminion/openminion/issues/1308
 
 MIT license.
